@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 out=Path(sys.argv[2])
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path="/usr/bin/chromium")
+    browser=pw.chromium.launch(executable_path=("/usr/bin/chromium" if Path("/usr/bin/chromium").exists() else pw.chromium.executable_path))
     page=browser.new_page(viewport={"width":1440,"height":900})
     page.set_default_timeout(5000)
     errors=[]
