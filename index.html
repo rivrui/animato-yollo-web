@@ -9,7 +9,7 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="form-action 'none'; object-src 'none'; base-uri 'none'"
+      content="form-action 'self'; object-src 'none'; base-uri 'none'"
     />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -459,29 +459,16 @@
         <a id="email" href="mailto:animatoyollo@gmail.com"
           >animatoyollo@gmail.com</a
         >
-        <details class="preview">
-          <summary>Formulario de contacto · Desactivado</summary>
-          <form inert>
-            <fieldset disabled>
-              <legend>Vista previa sin envío</legend>
-              <label
-                >Nombre<input
-                  name="nombre"
-                  required
-                  autocomplete="name"
-                  maxlength="100" /></label
-              ><label
-                >Correo<input
-                  name="email"
-                  type="email"
-                  required
-                  autocomplete="email" /></label
-              ><label
-                >Empresa<input
-                  name="empresa"
-                  autocomplete="organization" /></label
-              ><label
-                >Interés<select name="servicio" id="interest">
+        <div class="preview">
+          <h3>Envíanos tu proyecto</h3>
+          <p>Cuéntanos qué necesitas y te responderemos por correo.</p>
+          <form name="contacto" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/gracias.html">
+            <input type="hidden" name="form-name" value="contacto" />
+            <p hidden><label>No llenar este campo<input name="bot-field" /></label></p>
+            <label>Nombre<input name="nombre" required autocomplete="name" maxlength="100" /></label>
+            <label>Correo<input name="email" type="email" required autocomplete="email" maxlength="254" /></label>
+            <label>Empresa<input name="empresa" autocomplete="organization" maxlength="120" /></label>
+            <label>Interés<select name="servicio" id="interest">
                   <option>Diagnóstico general</option>
                   <option>Branding e identidad visual</option>
                   <option>Gestión de redes sociales</option>
@@ -497,26 +484,15 @@
                   <option>Esencial</option>
                   <option>Crecimiento</option>
                   <option>Integral</option>
-                </select></label
-              ><label
-                >Proyecto<textarea
-                  name="mensaje"
-                  required
-                  maxlength="3000"
-                ></textarea></label
-              ><label class="consent"
-                ><input type="checkbox" required name="consentimiento" /> He
-                leído el aviso de privacidad.</label
-              ><button class="cta" disabled type="submit">
-                Enviar solicitud
-              </button>
-            </fieldset>
+                </select></label>
+            <label>Proyecto<textarea name="mensaje" required maxlength="3000"></textarea></label>
+            <label class="consent"><input type="checkbox" name="consentimiento" value="sí" required />
+              He leído el <a href="#privacidad">aviso de privacidad</a> y autorizo el tratamiento de mis datos para atender esta solicitud.
+            </label>
+            <button class="cta" type="submit">Enviar solicitud</button>
           </form>
-          <p>
-            El formulario seguirá desactivado hasta aprobar el aviso de
-            privacidad y configurar el envío. Por ahora, escríbenos por correo.
-          </p>
-        </details>
+          <p>También puedes escribirnos a animatoyollo@gmail.com.</p>
+        </div>
         <a href="#privacidad">Aviso de privacidad en revisión</a>
         <div id="channels" hidden>
           <!-- WhatsApp y redes pendientes de datos verificados -->
