@@ -1,0 +1,80 @@
+name: Validar y empaquetar vista previa
+on:
+  push:
+    branches: [desarrollo-autonomo]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "main.js"
+      - "netlify.toml"
+      - "editor.*"
+      - "seleccion.css"
+      - "zip.js"
+      - "tools/**"
+      - "tests/**"
+      - "assets/**"
+      - ".github/workflows/validacion.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Dependencias de pruebas
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install --no-save --no-audit --no-fund axe-core
+      - name: Ronda 1 - pruebas técnicas
+        run: |
+          python -m unittest discover -s tests -v
+          node --check main.js
+          node --check editor.js
+          node --check zip.js
+          python tools/build_public.py
+          test ! -e dist/editor.html
+          test ! -e dist/entregables
+          test ! -e dist/docs
+      - name: Servidores de prueba locales
+        run: |
+          python -m http.server 3031 --bind 127.0.0.1 --directory dist > /tmp/animato-public.log 2>&1 &
+          python -m http.server 3032 --bind 127.0.0.1 --directory . > /tmp/animato-editor.log 2>&1 &
+          sleep 2
+      - name: Ronda 2 - Chromium en cinco tamaños
+        run: |
+          python tests/browser.py /tmp/animato-capturas "$GITHUB_WORKSPACE/node_modules/axe-core/axe.min.js"
+          python tests/editor_check.py http://127.0.0.1:3032/ /tmp/animato-editor
+      - name: Crear ZIP final de la vista previa
+        if: success()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          root=Path("dist")
+          with ZipFile("animato-yollo-revisado.zip","w",ZIP_DEFLATED) as z:
+              for path in sorted(root.rglob("*")):
+                  if path.is_file(): z.write(path,path.relative_to(root))
+          print("ZIP final generado")
+          PY
+      - name: Guardar resultados y capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: animato-revision-sin-formulario
+          path: |
+            animato-yollo-revisado.zip
+            /tmp/animato-capturas/*.png
+            /tmp/animato-editor/*.png
+          if-no-files-found: warn
