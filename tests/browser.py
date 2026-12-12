@@ -46,8 +46,10 @@ with sync_playwright() as pw:
         for summary in page.locator("summary").all():
             summary.click()
             fits()
-        assert page.locator("form :enabled").count()==0
-        assert page.locator("form").evaluate("f=>!f.dispatchEvent(new Event('submit',{cancelable:true}))")
+        assert page.locator("form").get_attribute("method")=="POST"
+        assert page.locator("form").get_attribute("data-netlify")=="true"
+        assert page.locator("form button[type=submit]").is_enabled()
+        assert page.locator("form input[name=consentimiento]").count()==1
         for link in page.locator("[data-interest]").all():
             link.click()
             assert page.url.endswith("#contacto")
