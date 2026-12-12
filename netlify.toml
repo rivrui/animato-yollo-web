@@ -1,5 +1,7 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 [build]
-  publish = "."
+  publish = "dist"
+  command = "python3 tools/build_public.py"
 [[headers]]
   for = "/*"
   [headers.values]
