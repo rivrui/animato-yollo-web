@@ -26,7 +26,7 @@ class Release(unittest.TestCase):
     def test_semantics(self):
         self.assertEqual(sum(t=="h1" for t,a in self.tags),1)
         self.assertEqual(self.tags[0][1]["lang"],"es-MX")
-        self.assertEqual(sum("data-interest" in a for t,a in self.tags),11)
+        self.assertEqual(sum("data-interest" in a for t,a in self.tags),12)
         self.assertEqual(sum(a.get("class")=="art" for t,a in self.tags),6)
         for t,a in self.tags:
             if t=="img":
