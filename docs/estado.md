@@ -29,3 +29,6 @@ Recibidos 11 originales y favicon en assets/brand/. Integración en index.html y
 - tests/editor_check.py. Se ajustó la automatización para interactuar desde el documento principal sin ejecutar scripts en el marco aislado. Probados selección visual, restauración, texto con caracteres especiales, nombre de servicio, cambio de imagen, descripción, descarga, integridad ZIP y conservación de los originales. Sin errores de consola en la repetición.
 - entregables/ contiene animato-yollo.zip, editor-local.zip, fuentes.zip, parche de esta etapa sobre 75480eb y capturas de los cinco anchos y del editor. La exportación de prueba no se incluye.
 - Siguiente acción para una etapa futura. Revisar la identidad y aprobar el aviso legal antes de configurar la recepción. El formulario sigue inerte y los canales sin datos, ocultos. Sin despliegue en Netlify ni contratación de servicios.
+
+## Ampliación de servicios · 12 de diciembre de 2026
+Añadido servicio 05 de optimización de call centers e inteligencia de datos, con logo gris, clasificación de quejas, indicadores operativos y cotización. Nueve servicios y doce opciones de cotización verificadas estáticamente. Formulario sigue inerte. Actualizado recuento esperado de pruebas. Pendiente repetir ambas rondas en navegador y regenerar ZIP y capturas; entregables anteriores no incluyen esta ampliación. Sin despliegue.
