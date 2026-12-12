@@ -7,7 +7,7 @@ out = Path(sys.argv[1])
 out.mkdir(exist_ok=True, parents=True)
 url = sys.argv[3] if len(sys.argv)>3 else "http://127.0.0.1:3031/"
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path="/usr/bin/chromium")
+    browser = pw.chromium.launch(executable_path=("/usr/bin/chromium" if Path("/usr/bin/chromium").exists() else pw.chromium.executable_path))
     for width in (320,390,768,1440,1920):
         page = browser.new_page(viewport=dict(width=width,height=900),reduced_motion="reduce")
         page.set_default_timeout(5000)
