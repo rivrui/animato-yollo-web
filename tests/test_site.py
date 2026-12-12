@@ -1,10 +1,20 @@
-import unittest, pathlib, re
+import unittest, pathlib
 from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
  def __init__(self):
-  super().__init__(); self.tags=[]
- def handle_starttag(self,tag,attrs): self.tags.append((tag,dict(attrs)))
+  super().__init__(); self.tags=[]; self.options=[]; self.in_option=False
+ def handle_starttag(self,tag,attrs):
+  self.tags.append((tag,dict(attrs)))
+  if tag=="option":
+   self.options.append("")
+   self.in_option=True
+ def handle_data(self,data):
+  if self.in_option: self.options[-1]+=data
+ def handle_endtag(self,tag):
+  if tag=="option":
+   self.in_option=False
+   self.options[-1]=" ".join(self.options[-1].split())
 class Site(unittest.TestCase):
  def setUp(self):
   self.p=Page(); self.p.feed((ROOT/'index.html').read_text()); self.tags=self.p.tags
@@ -18,7 +28,7 @@ class Site(unittest.TestCase):
    if t=='script' and 'src' in a: self.assertTrue((ROOT/a['src']).is_file())
    if t=='link' and a.get('rel')=='stylesheet': self.assertTrue((ROOT/a['href']).is_file())
  def test_interests(self):
-  options=re.findall(r'<option>(.*?)</option>',(ROOT/'index.html').read_text())
+  options=self.p.options
   for t,a in self.tags:
    if 'data-interest' in a: self.assertIn(a['data-interest'],options)
  def test_form_disabled(self):

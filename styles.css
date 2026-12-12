@@ -214,15 +214,18 @@ footer {
   --accent: #ffac50;
 }
 #servicios article:nth-child(5) {
-  --accent: #4bcbc5;
+  --accent: #c4ced2;
 }
 #servicios article:nth-child(6) {
-  --accent: #f2cb68;
+  --accent: #4bcbc5;
 }
 #servicios article:nth-child(7) {
-  --accent: #ed85c5;
+  --accent: #f2cb68;
 }
 #servicios article:nth-child(8) {
+  --accent: #ed85c5;
+}
+#servicios article:nth-child(9) {
   --accent: #ed6c78;
 }
 header {
@@ -429,9 +432,6 @@ fieldset {
   overflow-wrap: anywhere;
 }
 @media (min-width: 1100px) {
-  #servicios .grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
   .steps {
     grid-template-columns: repeat(5, 1fr);
   }

@@ -35,3 +35,11 @@ Mantener el formulario inerte y sin destino hasta aprobar el aviso de la persona
 ## Validación reproducible
 
 Desde la raíz usa `node --check main.js` y las pruebas unittest anteriores. Con el servidor local activo, Chromium en /usr/bin/chromium, Playwright para Python y axe-core instalado localmente, ejecuta `python tests/browser.py /tmp/capturas /ruta/a/axe.min.js`. Las capturas se regeneran. No se envía correo ni información del formulario.
+
+## Distribución pública
+
+Ejecuta `python3 tools/build_public.py` desde la raíz. La herramienta vuelve a crear dist a partir de una lista de archivos permitidos. No guardes cambios manuales en esa carpeta. La configuración de netlify.toml usa ese comando y limita la publicación a dist. No es necesario desplegar para validar.
+
+El servicio 05 se encuentra entre Publicidad digital y Sitios web. El editor enlaza cada uno de los nueve servicios y tres paquetes con su cotización según el orden. Diagnóstico general es una opción adicional reservada. Prueba la descarga y revisa las doce cotizaciones antes de incorporar cambios.
+
+Para validar el sitio sin exponer el editor, inicia `python -m http.server 3032 --bind 127.0.0.1 --directory dist`. La prueba acepta la dirección como tercer argumento, por ejemplo `python tests/browser.py /tmp/capturas /ruta/a/axe.min.js http://127.0.0.1:3032/`. El servidor simple no reproduce las cabeceras de Netlify.

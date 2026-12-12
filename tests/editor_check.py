@@ -28,7 +28,16 @@ with sync_playwright() as pw:
     assert page.evaluate("preview.querySelector('[data-interest]').dataset.interest")=="Prueba <texto> & marca"
     page.click("#reset")
     assert "Branding" in page.input_value("#text")
+    service="Optimización de Call Centers e Inteligencia de Datos"
+    page.select_option("#items",label=service)
+    assert page.input_value("#text")==service
+    page.evaluate("preview.querySelectorAll('#servicios h3')[4].scrollIntoView({block:'center',behavior:'instant'})")
+    page.screenshot(path=out/"editor-servicio.png")
+    page.fill("#text","Diagnóstico general")
+    assert page.is_disabled("#save")
     page.fill("#text","Prueba <texto> & marca")
+    assert page.evaluate("preview.querySelector('#interest').options[5].value")=="Prueba <texto> & marca"
+    assert page.evaluate("preview.querySelectorAll('[data-interest]')[4].dataset.interest")=="Prueba <texto> & marca"
     page.select_option("#sections","portafolio")
     page.locator("#items").select_option(label="Imagen de Norte Café")
     page.set_input_files("#file","assets/concepto-2.webp")

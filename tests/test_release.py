@@ -52,3 +52,35 @@ class Release(unittest.TestCase):
                     self.assertTrue((ROOT/attrs[key]).is_file())
         self.assertIn(("iframe","allow-same-origin"),[(t,a.get("sandbox")) for t,a in page.tags])
         self.assertFalse(any("editor" in a.get("src","") for t,a in self.tags))
+
+    def test_service_order(self):
+        names = [a["data-interest"] for _,a in self.tags if "data-interest" in a]
+        self.assertEqual(names[4], "Optimización de Call Centers e Inteligencia de Datos")
+        self.assertEqual(len(set(names)),12)
+        self.assertEqual(self.page.options, ["Diagnóstico general",*names])
+
+    def test_public_build(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from shutil import copytree, copy2
+        from tools.build_public import build
+        config = tomllib.loads((ROOT/"netlify.toml").read_text())["build"]
+        self.assertEqual(config["publish"], "dist")
+        self.assertEqual(config["command"], "python3 tools/build_public.py")
+        with TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            copytree(ROOT/"assets",root/"assets")
+            static = {"index.html","styles.css","main.js"}
+            for path in static:
+                copy2(ROOT/path, root/path)
+            expected = static | {str(p.relative_to(ROOT)) for p in (ROOT/"assets").rglob("*")
+                                 if p.suffix in (".webp",".png")}
+            for name in ["editor.html","docs/a.md","tests/a.py","entregables/a.zip",
+                         "dist/editor.js","assets/privado.txt"]:
+                (root/name).parent.mkdir(exist_ok=True)
+                (root/name).touch()
+            build(root)
+            dist = root/"dist"
+            self.assertEqual({str(p.relative_to(dist)) for p in dist.rglob("*") if p.is_file()},expected)
+            for name in expected:
+                self.assertEqual((dist/name).read_bytes(), (ROOT/name).read_bytes())

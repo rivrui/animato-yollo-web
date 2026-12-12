@@ -5,7 +5,7 @@ Actualizado: 12 de diciembre de 2026.
 - Código de la rama desarrollo-autonomo presente en GitHub; main sin integrar.
 - Identidad original y favicon en assets/brand/, referencias presentes en index.html.
 - Editor visual local con exportación ZIP; no publica ni guarda automáticamente.
-- Informe Codex: 10/10 pruebas técnicas y segunda ronda Chromium a 320, 390, 768, 1440, 1920 px. Resultados documentados en docs/estado.md; no sustituyen prueba en producción.
+- Informe Codex: 12/12 pruebas técnicas y segunda ronda Chromium a 320, 390, 768, 1440, 1920 px. Resultados documentados en docs/estado.md; no sustituyen prueba en producción.
 - Formulario intencionalmente inerte; cabeceras y meta CSP bloquean form-action. Redes y WhatsApp ocultos.
 
 ## Pendientes imprescindibles

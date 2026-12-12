@@ -14,13 +14,21 @@ with sync_playwright() as pw:
         errors = []
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.on("console",lambda m: errors.append(m.text) if m.type=="error" else None)
+        page.on("response",lambda r: errors.append(r.url) if r.status>=400 else None)
         page.goto(url)
+        names = page.locator("#servicios h3, #paquetes h3").all_inner_texts()
+        assert page.locator("#servicios h3").count()==9
+        assert page.locator("#paquetes h3").count()==3
+        assert len(set(names))==12
+        assert page.locator("#servicios .number").all_text_contents()==[f"{n:02d}" for n in range(1,10)]
+        assert page.locator("#interest option").evaluate_all("(opts)=>opts.map(o=>o.value)")==["Diagnóstico general",*names]
+        assert page.locator("[data-interest]").evaluate_all("(links)=>links.map(a=>a.dataset.interest)")==names
         page.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))")
         def fits():
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         fits()
         page.screenshot(path=out/f"{width}.png",full_page=True)
-        page.add_script_tag(path=sys.argv[2])
+        page.evaluate(Path(sys.argv[2]).read_text()+"\n;void 0")
         issues = page.evaluate("""async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])""")
         print(width,issues,flush=True)
         menu = page.locator("#menu")
@@ -42,6 +50,8 @@ with sync_playwright() as pw:
         assert page.locator("form").evaluate("f=>!f.dispatchEvent(new Event('submit',{cancelable:true}))")
         for link in page.locator("[data-interest]").all():
             link.click()
+            assert page.url.endswith("#contacto")
+            assert page.locator("#selection").inner_text()=="Te interesa: "+link.get_attribute("data-interest")
             assert page.locator("#interest").input_value()==link.get_attribute("data-interest")
             assert page.locator("#email").evaluate("a=>decodeURIComponent(a.href).endsWith(document.querySelector('#interest').value)")
             fits()

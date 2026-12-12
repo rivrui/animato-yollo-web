@@ -56,7 +56,9 @@ function validate() {
   const names = [...preview.querySelectorAll("[data-interest]")].map(
     (a) => a.dataset.interest,
   );
-  const duplicate = new Set(names).size !== names.length;
+  const duplicate =
+    new Set(names).size !== names.length ||
+    names.includes(preview.querySelector("#interest").options[0].value);
   get("save").disabled = invalid || duplicate || busy;
   statusLine.textContent = invalid
     ? "Completa los textos vacíos."
