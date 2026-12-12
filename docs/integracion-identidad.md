@@ -1,0 +1,3 @@
+# Integración final
+
+Paquete animato-identidad.zip preparado con 11 originales y favicon de 64 px. Extraer en raíz del proyecto (assets/brand/). Usar verde.webp en cabecera y portada, favicon.png en head; variantes por servicio: verde, azul, morado, naranja, turquesa, oro, rosa, rojo. Mantener proporciones y fondo original. Implementar editor local visual de textos e imágenes con exportación de archivos, sin credenciales ni servicios externos; documentar que publicar cambios requiere GitHub. Repetir ambas rondas de pruebas y regenerar entregables. Mantener formulario inerte y main intacta. No desplegar Netlify. El paquete todavía no está en GitHub; debe adjuntarse a la tarea Codex.
