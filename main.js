@@ -35,6 +35,3 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("focusin", (event) => {
   if (!event.target.closest("header")) setMenu(false);
 });
-document
-  .querySelector("form")
-  .addEventListener("submit", (event) => event.preventDefault());
