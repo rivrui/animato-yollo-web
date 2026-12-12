@@ -34,7 +34,7 @@ class Release(unittest.TestCase):
                 self.assertTrue((ROOT/a["src"]).is_file())
 
     def test_identity(self):
-        colors = "verde verde verde azul morado naranja turquesa oro rosa rojo".split()
+        colors = "verde verde verde azul morado naranja gris turquesa oro rosa rojo".split()
         images = [a for t,a in self.tags if t=="img" and a["src"].startswith("assets/brand/")]
         self.assertEqual([a["src"] for a in images], [f"assets/brand/{c}.webp" for c in colors])
         self.assertTrue(all(a["width"]==a["height"] for a in images))
