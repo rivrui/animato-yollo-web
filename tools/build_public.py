@@ -4,7 +4,7 @@ from shutil import copy2, rmtree
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = (
-    "index.html", "styles.css", "main.js", "assets/brand/favicon.png",
+    "index.html", "gracias.html", "styles.css", "main.js", "assets/brand/favicon.png",
     "assets/pulso.webp",
     *(f"assets/concepto-{i}.webp" for i in range(1, 7)),
     *(f"assets/brand/{color}.webp" for color in
