@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 out = Path(sys.argv[1])
 out.mkdir(exist_ok=True, parents=True)
-url = "http://127.0.0.1:3031/"
+url = sys.argv[3] if len(sys.argv)>3 else "http://127.0.0.1:3031/"
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path="/usr/bin/chromium")
     for width in (320,390,768,1440,1920):

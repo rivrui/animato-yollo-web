@@ -32,3 +32,23 @@ class Release(unittest.TestCase):
             if t=="img":
                 self.assertIn("alt",a)
                 self.assertTrue((ROOT/a["src"]).is_file())
+
+    def test_identity(self):
+        colors = "verde verde verde azul morado naranja turquesa oro rosa rojo".split()
+        images = [a for t,a in self.tags if t=="img" and a["src"].startswith("assets/brand/")]
+        self.assertEqual([a["src"] for a in images], [f"assets/brand/{c}.webp" for c in colors])
+        self.assertTrue(all(a["width"]==a["height"] for a in images))
+        self.assertEqual(len(list((ROOT/"assets/brand").glob("*.webp"))),11)
+        icon, = [a for t,a in self.tags if t=="link" and a.get("rel")=="icon"]
+        self.assertEqual(icon["href"],"assets/brand/favicon.png")
+        self.assertEqual((ROOT/icon["href"]).read_bytes()[16:24],bytes.fromhex("0000004000000040"))
+
+    def test_editor_local(self):
+        page = Page()
+        page.feed((ROOT/"editor.html").read_text())
+        for tag, attrs in page.tags:
+            for key in ("src","href"):
+                if key in attrs:
+                    self.assertTrue((ROOT/attrs[key]).is_file())
+        self.assertIn(("iframe","allow-same-origin"),[(t,a.get("sandbox")) for t,a in page.tags])
+        self.assertFalse(any("editor" in a.get("src","") for t,a in self.tags))

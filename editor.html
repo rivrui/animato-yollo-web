@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Editor local · Animato Yollo</title>
+    <link rel="icon" href="assets/brand/favicon.png" />
+    <link rel="stylesheet" href="editor.css" />
+    <script defer src="zip.js"></script>
+    <script defer src="editor.js"></script>
+  </head>
+  <body>
+    <aside>
+      <h1>Editor local</h1>
+      <p>
+        Selecciona un texto o una imagen del portafolio en la vista previa. Los
+        cambios se pierden al cerrar.
+      </p>
+      <label>Sección<select id="sections"></select></label>
+      <label>Contenido<select id="items"></select></label>
+      <label id="copy"
+        >Texto<textarea rows="4" id="text" maxlength="600"></textarea>
+      </label>
+      <div id="picture" hidden>
+        <label
+          >Imagen · PNG, JPEG o WebP (máx. 5 MB)<input
+            id="file"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+        /></label>
+        <label>Descripción alternativa<input id="alt" maxlength="180" /></label>
+      </div>
+      <button id="reset">Restaurar elemento</button>
+      <button id="save" disabled>Descargar sitio ZIP</button>
+      <p role="status" id="result">
+        Inicia el servidor local según la guía de edición.
+      </p>
+    </aside>
+    <iframe title="Vista previa editable" sandbox="allow-same-origin"></iframe>
+  </body>
+</html>

@@ -270,10 +270,17 @@ nav a:last-child {
   min-height: 0;
   background: radial-gradient(ellipse at 76% 48%, #073121, transparent 46%);
 }
-.orb {
+.hero-logo {
   width: 100%;
   height: auto;
-  mix-blend-mode: screen;
+  border-radius: 50%;
+  border: 1px solid #185439;
+  box-shadow:
+    0 0 0 12px #060d0c,
+    0 0 0 13px #15382a,
+    0 0 75px #0d563c66;
+  max-width: 82%;
+  justify-self: center;
 }
 h1 {
   font-size: clamp(48px, 5.95vw, 90px);
@@ -463,10 +470,10 @@ fieldset {
     padding: 48px 0 24px;
     background: none;
   }
-  .orb {
+  .hero-logo {
     display: block;
-    max-width: 420px;
-    margin: 12px auto 0;
+    max-width: min(80%, 420px);
+    margin: 48px auto 18px;
   }
   h1 {
     font-size: min(12vw, 76px);
@@ -518,6 +525,29 @@ fieldset {
     transform: none;
   }
 }
-.orb {
-  mask-image: radial-gradient(circle, black 65%, transparent 72%);
+
+.brand,
+.service-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.service-id {
+  justify-content: space-between;
+}
+.brand img,
+.service-id img {
+  border-radius: 50%;
+}
+@media (max-width: 650px) {
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+  .brand {
+    gap: 6px;
+  }
+}
+main {
+  overflow-wrap: anywhere;
 }

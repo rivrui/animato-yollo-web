@@ -1,0 +1,8 @@
+[data-edit] {
+  cursor: pointer;
+}
+[data-edit]:hover,
+[data-selected] {
+  outline: 2px dashed #52f5a1;
+  outline-offset: 4px;
+}

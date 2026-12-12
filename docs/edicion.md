@@ -1,11 +1,27 @@
-# Edición local
+# Editor visual local
+
+Descarga y descomprime entregables/editor-local.zip o usa la raíz del repositorio. Necesitas Python 3 y un navegador Chromium reciente. El editor funciona sin cuentas, sin servicios externos y sin conexión a Internet.
+
+1. Abre una terminal dentro de la carpeta descomprimida y ejecuta `python -m http.server 3031 --bind 127.0.0.1` (en Windows también puedes usar `py` en lugar de `python`). Si el puerto está ocupado, elige otro y cambia el número también en la dirección.
+2. Abre `http://127.0.0.1:3031/editor.html`. Usa los selectores de sección y contenido o pulsa un texto en la vista previa. El título principal se edita por fragmentos. Los nombres de servicios y paquetes actualizan también las cotizaciones. Mantén nombres distintos y evita campos vacíos.
+3. Para cambiar una imagen, selecciona Portafolio y luego Imagen de… o pulsa el fondo de la tarjeta. Admite PNG, JPEG y WebP de hasta 5 MB. Se convierte en WebP con lado mayor de hasta 1800 px. Usa preferentemente 900 × 540 y revisa el encuadre. Completa la descripción si aporta información relevante. Logotipos, favicon, formulario, aviso legal y etiquetas de concepto permanecen protegidos.
+4. Restaurar elemento recupera el valor de partida. Descarga el ZIP antes de cerrar o recargar. No hay guardado automático. La vista previa sirve para editar, con los scripts del sitio desactivados. Para comprobar navegación y cotizaciones, extrae el ZIP en otra carpeta y abre index.html. Detén el servidor con Ctrl+C.
+5. El ZIP exportado contiene el sitio estático. Para seguir editando, copia su index.html y assets/concepto-*.webp sobre una copia del paquete del editor. Conserva el original como respaldo.
+
+**Publicar los cambios requiere GitHub.** La descarga no altera archivos de origen, envía datos ni publica. Para actualizar la rama, revisa los archivos exportados, valida la página y envía los cambios a desarrollo-autonomo con Git. La publicación web requiere autorización aparte.
+
+## Prueba del editor
+
+Con el servidor local activo en la raíz del repositorio, Playwright para Python y Chromium instalados, ejecuta `python tests/editor_check.py http://127.0.0.1:3031/ /tmp/prueba-editor`. La prueba crea una exportación de ejemplo en la carpeta indicada. No uses esa copia para publicar.
+
+## Edición manual
 
 La página usa HTML estático. No requiere una cuenta ni una compilación. Desde la raíz, inicia `python -m http.server 3031 --bind 127.0.0.1` y abre el puerto 3031 de tu equipo en el navegador. Para la descarga, descomprime el ZIP primero. Puedes abrir index.html directamente si el navegador permite archivos locales.
 
 ## Textos e imágenes
 
 1. Busca el texto en index.html por sección o usa `python tools/editar.py "Branding e identidad visual" "Identidad visual"`. Revisa todas las coincidencias. Repite con `--guardar` para escribir el cambio y sincronizar data-interest. Usa fragmentos de una línea. Edita metadatos, correo y textos con etiquetas en HTML directamente.
-2. Sustituye assets/concepto-1.webp hasta concepto-6.webp en el orden del portafolio (900 × 540). Conserva nombres y formato. El texto ocupa la izquierda. Las imágenes actuales son decorativas. Si transmiten información adicional, completa alt en index.html. El corazón pulso.webp es una ilustración cuadrada y el icono temporal. El nombre en la cabecera sustituye al logotipo pendiente.
+2. Sustituye assets/concepto-1.webp hasta concepto-6.webp en el orden del portafolio (900 × 540). Conserva nombres y formato. El texto ocupa la izquierda. Las imágenes actuales son decorativas. Si transmiten información adicional, completa alt en index.html. Los originales en assets/brand/ se conservan sin retoques. El verde aparece en portada y cabecera. El favicon es favicon.png de 64 × 64 px.
 3. Comprueba `git diff`, ejecuta `python -m unittest discover tests` y revisa el sitio antes de guardar un commit. No publiques automáticamente.
 
 Para inglés, copia index.html como en.html junto al original. Traduce contenido, metadatos, atributos data del body, etiquetas accesibles, opciones y data-interest coincidentes. Usa lang="en", conserva identificadores y rutas, y añade enlaces recíprocos de idioma solo cuando se revise la traducción. El JS comparte la lógica y toma sus textos del HTML.
