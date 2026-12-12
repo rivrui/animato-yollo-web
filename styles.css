@@ -551,3 +551,23 @@ fieldset {
 main {
   overflow-wrap: anywhere;
 }
+
+/* Contacto directo: sin formulario ni recopilación en el sitio */
+.contact-lead { max-width: 730px; font-size: clamp(17px, 1.6vw, 21px); }
+.contact-card {
+  max-width: 780px;
+  margin: 30px 0 24px;
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid #34634b;
+  border-radius: 22px;
+  background: radial-gradient(circle at 85% 10%, #19452f80, transparent 48%), #12251b;
+}
+.contact-card h3 { margin: 12px 0 14px; font-size: clamp(24px, 3.2vw, 35px); }
+.contact-card p { max-width: 600px; }
+#selection:empty { display: none; }
+#selection:not(:empty) { color: var(--green); font-weight: 700; }
+.contact-email { max-width: 100%; overflow-wrap: anywhere; font-size: clamp(15px, 2vw, 21px); text-align: center; margin: 14px 0 0; }
+.contact-hint { font-size: 13px; }
+.privacy-link { display: inline-block; margin: 0 0 10px; }
+#interest[hidden] { display: none !important; }
+@media (max-width: 480px) { .contact-email { display: block; padding-inline: 10px; } }
