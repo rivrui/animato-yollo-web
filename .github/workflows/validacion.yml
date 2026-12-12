@@ -68,13 +68,25 @@ jobs:
                   if path.is_file(): z.write(path,path.relative_to(root))
           print("ZIP final generado")
           PY
-      - name: Guardar resultados y capturas
+      - name: Guardar sitio listo para Netlify
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: animato-sitio-listo-para-netlify
+          path: dist/
+          if-no-files-found: error
+      - name: Preparar capturas para descarga
+        if: always()
+        run: |
+          mkdir -p capturas
+          cp /tmp/animato-capturas/*.png capturas/ 2>/dev/null || true
+          cp /tmp/animato-editor/*.png capturas/ 2>/dev/null || true
+      - name: Guardar ZIP y capturas de validación
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: animato-revision-sin-formulario
+          name: animato-pruebas-y-capturas
           path: |
             animato-yollo-revisado.zip
-            /tmp/animato-capturas/*.png
-            /tmp/animato-editor/*.png
+            capturas/
           if-no-files-found: warn
