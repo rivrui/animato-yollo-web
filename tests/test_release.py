@@ -14,14 +14,17 @@ class Release(unittest.TestCase):
         self.assertEqual(links, ["mailto:animatoyollo@gmail.com"])
         self.assertTrue(any(a.get("id")=="channels" and "hidden" in a for t,a in self.tags))
 
-    def test_lock(self):
-        self.assertEqual([a for t,a in self.tags if t=="form"], [{"inert":None}])
-        self.assertTrue(any(t=="fieldset" and "disabled" in a for t,a in self.tags))
+    def test_contact_without_form(self):
+        self.assertFalse(any(t=="form" for t,a in self.tags))
+        self.assertFalse(any(t=="button" and a.get("type")=="submit" for t,a in self.tags))
+        interest = [a for t,a in self.tags if t=="select" and a.get("id")=="interest"]
+        self.assertEqual(len(interest),1)
+        self.assertIn("hidden",interest[0])
+        self.assertEqual(interest[0].get("aria-hidden"),"true")
         self.assertTrue(any("form-action 'none'" in a.get("content","") for t,a in self.tags))
         headers = tomllib.loads((ROOT/"netlify.toml").read_text())["headers"][0]["values"]
-        policy = headers["Content-Security-Policy"]
-        self.assertIn("form-action 'none'",policy)
-        self.assertNotIn("unsafe-inline",policy)
+        self.assertIn("form-action 'none'",headers["Content-Security-Policy"])
+        self.assertNotIn("unsafe-inline",headers["Content-Security-Policy"])
 
     def test_semantics(self):
         self.assertEqual(sum(t=="h1" for t,a in self.tags),1)
