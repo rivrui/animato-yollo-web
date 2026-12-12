@@ -46,8 +46,9 @@ with sync_playwright() as pw:
         for summary in page.locator("summary").all():
             summary.click()
             fits()
-        assert page.locator("form :enabled").count()==0
-        assert page.locator("form").evaluate("f=>!f.dispatchEvent(new Event('submit',{cancelable:true}))")
+        assert page.locator("form").count()==0
+        assert page.locator("#interest").is_hidden()
+        assert page.locator("#email").get_attribute("href")=="mailto:animatoyollo@gmail.com"
         for link in page.locator("[data-interest]").all():
             link.click()
             assert page.url.endswith("#contacto")
