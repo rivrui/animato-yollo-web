@@ -31,8 +31,10 @@ class Site(unittest.TestCase):
   options=self.p.options
   for t,a in self.tags:
    if 'data-interest' in a: self.assertIn(a['data-interest'],options)
- def test_form_disabled(self):
-  self.assertTrue(any(t=='button' and a.get('type')=='submit' and 'disabled' in a for t,a in self.tags))
+ def test_no_public_form(self):
+  self.assertFalse(any(t=='form' for t,a in self.tags))
+  self.assertFalse(any(t=='button' and a.get('type')=='submit' for t,a in self.tags))
+  self.assertTrue(any(t=='select' and a.get('id')=='interest' and 'hidden' in a for t,a in self.tags))
  def test_viewport(self):
   self.assertTrue(any(t=='meta' and a.get('name')=='viewport' for t,a in self.tags))
 if __name__=='__main__': unittest.main()
