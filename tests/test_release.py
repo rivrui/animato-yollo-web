@@ -15,6 +15,9 @@ class Release(unittest.TestCase):
         self.assertTrue(any(a.get("id")=="channels" and "hidden" in a for t,a in self.tags))
 
     def test_contact_without_form(self):
+        html = (ROOT / "index.html").read_text()
+        self.assertNotIn('id="privacidad"', html)
+        self.assertNotIn('href="#privacidad"', html)
         self.assertFalse(any(t=="form" for t,a in self.tags))
         self.assertFalse(any(t=="button" and a.get("type")=="submit" for t,a in self.tags))
         interest = [a for t,a in self.tags if t=="select" and a.get("id")=="interest"]
